@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Christmas Gift 🎁</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* 🎅 BACKGROUND SANTA & REINDEER */
+.background-santa {
+    position: fixed;
+    bottom: -200px;
+    font-size: 120px;
+    opacity: 0.15;
+    z-index: 1;
+    animation: santaBG 4s ease forwards;
+}
+
+@keyframes santaBG {
+    from { bottom: -200px; }
+    to { bottom: 40px; }
+}
+
+/* Gift Box */
+.gift-container {
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+.box {
+    width: 160px;
+    height: 120px;
+    background: #d62828;
+    border-radius: 0 0 10px 10px;
+}
+
+.lid {
+    width: 170px;
+    height: 45px;
+    background: #f77f00;
+    position: absolute;
+    top: -45px;
+    left: -5px;
+    border-radius: 10px 10px 0 0;
+    transition: transform 1s ease;
+    transform-origin: bottom left;
+}
+
+.ribbon {
+    width: 30px;
+    height: 165px;
+    background: gold;
+    position: absolute;
+    left: 65px;
+    top: -45px;
+}
+
+.ribbon::before {
+    content: '';
+    width: 165px;
+    height: 30px;
+    background: gold;
+    position: absolute;
+    top: 60px;
+    left: -65px;
+}
+
+/* Open Animation */
+.open .lid {
+    transform: rotate(-120deg);
+}
+
+/* Message */
+.message {
+    position: absolute;
+    top: -190px;
+    left: -130px;
+    width: 420px;
+    text-align: center;
+    color: white;
+    font-size: 22px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+    z-index: 20;
+}
+
+.open .message {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Glow */
+.glow {
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px gold; }
+    to { box-shadow: 0 0 35px gold; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music">
+    <source src="bibingka-chorus.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎅 BACKGROUND SANTA + REINDEER -->
+<div class="background-santa" id="bgSanta">
+    🎅🦌🦌🦌
+</div>
+
+<div class="gift-container glow" onclick="openGift()" id="gift">
+    <div class="lid"></div>
+    <div class="box"></div>
+    <div class="ribbon"></div>
+
+    <div class="message">
+        🎄 Merry Christmas 🎄<br><br>
+        “Merry Christmas everyone.<br>
+        All I wish is answered prayers,<br>
+        blessings, happiness, peace,<br>
+        and healing for everyone.” ✨<br><br>
+  
+    </div>
+</div>
+
+<script>
+function openGift() {
+    const gift = document.getElementById("gift");
+    const music = document.getElementById("music");
+    const santa = document.getElementById("bgSanta");
+
+    gift.classList.add("open");
+    santa.style.animationPlayState = "running";
+    music.currentTime = 0;
+    music.play();
+}
+</script>
+
+</body>
+</html>
